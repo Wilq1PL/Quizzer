@@ -28,19 +28,19 @@ class ParserYAML(Parser):
         return filePath.endswith(".yml") | filePath.endswith(".yaml")
             
 class Grades():
-    lowerBar = [0, 45, 57, 71, 85, 95]
-    upperBar = [44, 56, 70, 84, 95, 100]
-    grades = ["1", "2", "3", "4", "5", "6"]
+    lowerBar: list = [0, 45, 57, 71, 85, 95]
+    upperBar: list = [44, 56, 70, 84, 95, 100]
+    grades: list = ["1", "2", "3", "4", "5", "6"]
 
 
 def start():
-    filePath = get_database_file()
+    filePath: str = get_database_file()
     parser = get_parser(filePath)
-    data = parser.parse(filePath)
+    data: dict = parser.parse(filePath)
     quiz(data)
 
 def get_database_file():
-    dirContent = os.listdir("database")
+    dirContent: list = os.listdir("database")
     print("Wybierz bazę danych z podanych poniżej: ")
 
     for i in range(len(dirContent)):
@@ -57,15 +57,14 @@ def get_database_file():
     return filePath    
 
 def get_parser(filePath):
-    parsers = [ParserJSON, ParserYAML]
+    parsers: list = [ParserJSON, ParserYAML]
     for parser in parsers:
         if parser.is_valid(filePath):
             return parser()
 
 def quiz(database):
-    print(database)
-    correct = 0
-    maxPoints = 0
+    correct: int = 0
+    maxPoints: int = 0
 
     databaseQ = database["questions"]
     print(f"Załadowano bazę danych: {database["name"]}")
@@ -116,7 +115,7 @@ def summary(correct, max, precentage):
 
         case "6":
             opinion = "co ty tu robisz? Idź pisać ten test/kartkówkę"
-            
+
     print(f"Twoja ocena to {grade}, {opinion}.")
 
 
