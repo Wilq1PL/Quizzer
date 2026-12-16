@@ -1,0 +1,142 @@
+import json
+import yaml
+import os
+
+# deserializacja
+# 
+
+
+class Parser():
+    pass
+
+class ParserJSON(Parser):
+    def parse(self, filePath):
+        with open(filePath, "r", encoding="utf-8") as fileJson:
+            file = json.load(fileJson)
+        return file
+
+    def is_valid(filePath):
+        return filePath.endswith(".json")
+
+class ParserYAML(Parser):
+    def parse(self, filePath):
+        with open(filePath, "r", encoding="utf-8") as fileYaml:
+            file = yaml.load(fileYaml, Loader=yaml.FullLoader)        
+        return file
+
+    def is_valid(filePath):
+        return filePath.endswith(".yml") | filePath.endswith(".yaml")
+            
+class Grades():
+    lowerBar = [0, 45, 57, 71, 85, 95]
+    upperBar = [44, 56, 70, 84, 95, 100]
+    grades = ["1", "2", "3", "4", "5", "6"]
+
+
+def start():
+    filePath = get_database_file()
+    parser = get_parser(filePath)
+    data = parser.parse(filePath)
+    quiz(data)
+
+def get_database_file():
+    dirContent = os.listdir("database")
+    print("Wybierz bazę danych z podanych poniżej: ")
+
+    for i in range(len(dirContent)):
+        if dirContent[i].endswith(".yml") | dirContent[i].endswith(".yaml") | dirContent[i].endswith(".json"):
+            print(f"{i+1}. {dirContent[i]}")
+    while True:
+        try:
+            chosenFile = dirContent[check_for_int("Wybieram: ")-1]
+            break
+        except (ValueError, IndexError):
+            print("\nNieznaleziono pliku!\n")
+
+    filePath = ("database/"+chosenFile)
+    return filePath    
+
+def get_parser(filePath):
+    parsers = [ParserJSON, ParserYAML]
+    for parser in parsers:
+        if parser.is_valid(filePath):
+            return parser()
+
+def quiz(database):
+    print(database)
+    correct = 0
+    maxPoints = 0
+
+    databaseQ = database["questions"]
+    print(f"Załadowano bazę danych: {database["name"]}")
+    for i in range(len(databaseQ)):
+        print(f"\nPytanie {i+1}:\n{databaseQ[i]["cnt"]}")
+        maxPoints += 1
+        for j in range(len(databaseQ[i]["ans"])):
+            print(f"Odpowiedź {j+1}: {databaseQ[i]["ans"][j][0]}")
+
+        while True:
+            ans = check_for_int("\nPodaj numer odpowiedzi: ") - 1
+
+            try:
+                if databaseQ[i]["ans"][ans][1]:
+                    print("Dobrze")
+                    correct += 1
+                    break
+
+                else:
+                    print("Niestety nie :c")
+                    break
+
+            except (IndexError):
+                print("\nNie ma takiej odpowiedzi!\n")
+    summary(correct, maxPoints, (correct/maxPoints)*100)
+
+def summary(correct, max, precentage):
+    opinion = ""
+    print(f"Gratulacje użytkowniku zdobyłeś {correct} dobrych odpowiedzi ze wszystkich {max}. ({round(precentage, 2)}%)")
+    for i in range(len(Grades.grades)):
+        if Grades.lowerBar[i] <= precentage <= Grades.upperBar[i]:
+            grade = Grades.grades[i]
+    match grade:
+        case "1":
+            opinion = "wstyd"
+
+        case "2":
+            opinion = "siadaj dwója, przynajmniej zdałeś"
+
+        case "3":
+            opinion = "dobrze jest"
+
+        case "4":
+            opinion = "moje gratulacje"
+
+        case "5":
+            opinion = "świetnie"
+
+        case "6":
+            opinion = "co ty tu robisz? Idź pisać ten test/kartkówkę"
+            
+    print(f"Twoja ocena to {grade}, {opinion}.")
+
+
+
+def check_for_int(text):
+    while True:
+        userInput = input(text)
+
+        if userInput.lower() == "q":
+            print("\nDo widzenia!\n")
+            quit(0)
+
+        try:
+            convInt = int(userInput)
+            break
+
+        except (ValueError):
+            print("\nNieprawidłowa liczba!\n")
+
+    return convInt
+
+
+start()

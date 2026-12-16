@@ -1,0 +1,35 @@
+---
+name: example but YAML
+questions:
+- cnt: Ile to 2+2?
+  ans:
+  - - '2'
+    - false
+  - - '4'
+    - true
+  - - '6'
+    - false
+  - - '8'
+    - false
+- cnt: 'Pies to:'
+  ans:
+  - - Imię
+    - false
+  - - Bakteria
+    - false
+  - - Zwierzę
+    - true
+  - - Najlepszy przyjaciel człowieka
+    - true
+- cnt: Odpowiedź to 1
+  ans:
+  - - '1'
+    - true
+  - - '2'
+    - false
+- cnt: Odpowiedź to false
+  ans:
+  - - 'true'
+    - false
+  - - 'false'
+    - true
