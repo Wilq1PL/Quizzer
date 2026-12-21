@@ -40,7 +40,8 @@ def start():
     quiz(data)
 
 def get_database_file():
-    dirContent: list = os.listdir("database")
+    databasePath: str = "database/"
+    dirContent: list = os.listdir(databasePath)
     print("Wybierz bazę danych z podanych poniżej: ")
 
     for i in range(len(dirContent)):
@@ -53,7 +54,7 @@ def get_database_file():
         except (ValueError, IndexError):
             print("\nNieznaleziono pliku!\n")
 
-    filePath = ("database/"+chosenFile)
+    filePath = (databasePath+chosenFile)
     return filePath    
 
 def get_parser(filePath):
@@ -93,11 +94,11 @@ def quiz(database):
 
 def summary(correct, max, precentage):
     opinion = ""
-    print(f"Gratulacje użytkowniku zdobyłeś {correct} dobrych odpowiedzi ze wszystkich {max}. ({round(precentage, 2)}%)")
+    print(f"Gratulacje użytkowniku zdobyłeś {correct} punktów z {max}. ({round(precentage, 2)}%)")
     for i in range(len(Grades.grades)):
         if Grades.lowerBar[i] <= precentage <= Grades.upperBar[i]:
             grade = Grades.grades[i]
-    match grade:
+    match grade:  #TODO: zamienic na slownik
         case "1":
             opinion = "wstyd"
 
