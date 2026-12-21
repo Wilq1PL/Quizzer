@@ -6,6 +6,7 @@
 - .yaml / .yml
 
 ### Wymagane jest PyYAML
+Aby zainstalować PyYAML wpisz poniższy kod w CMD:
 ```
 pip install pyyaml
 ```

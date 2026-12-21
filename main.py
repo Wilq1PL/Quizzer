@@ -98,7 +98,7 @@ def summary(correct, max, precentage):
     for i in range(len(Grades.GRADES)):
         if Grades.LOWERBAR[i] <= precentage <= Grades.UPPERBAR[i]:
             grade = Grades.GRADES[i]
-    match grade:
+    match grade: #TODO: slownik
         case "1":
             opinion = "wstyd"
 
