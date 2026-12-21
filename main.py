@@ -28,9 +28,9 @@ class ParserYAML(Parser):
         return filePath.endswith(".yml") | filePath.endswith(".yaml")
             
 class Grades():
-    lowerBar: list = [0, 45, 57, 71, 85, 95]
-    upperBar: list = [44, 56, 70, 84, 95, 100]
-    grades: list = ["1", "2", "3", "4", "5", "6"]
+    LOWERBAR: list = [0, 45, 57, 71, 85, 95]
+    UPPERBAR: list = [44, 56, 70, 84, 95, 100]
+    GRADES: list = ["1", "2", "3", "4", "5", "6"]
 
 
 def start():
@@ -94,11 +94,11 @@ def quiz(database):
 
 def summary(correct, max, precentage):
     opinion = ""
-    print(f"Gratulacje użytkowniku zdobyłeś {correct} punktów z {max}. ({round(precentage, 2)}%)")
-    for i in range(len(Grades.grades)):
-        if Grades.lowerBar[i] <= precentage <= Grades.upperBar[i]:
-            grade = Grades.grades[i]
-    match grade:  #TODO: zamienic na slownik
+    print(f"Gratulacje użytkowniku zdobyłeś {correct} dobrych odpowiedzi ze wszystkich {max}. ({round(precentage, 2)}%)")
+    for i in range(len(Grades.GRADES)):
+        if Grades.LOWERBAR[i] <= precentage <= Grades.UPPERBAR[i]:
+            grade = Grades.GRADES[i]
+    match grade:
         case "1":
             opinion = "wstyd"
 

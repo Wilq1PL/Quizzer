@@ -5,6 +5,12 @@
 - .json
 - .yaml / .yml
 
+### Wymagane jest PyYAML
+```
+pip install pyyaml
+```
+
+
 ## Wzór bazy danych dla .json:
 ```
 {
