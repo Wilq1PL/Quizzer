@@ -27,12 +27,6 @@ class ParserYAML(Parser):
     def is_valid(filePath):
         return filePath.endswith(".yml") | filePath.endswith(".yaml")
             
-class Grades():
-    LOWERBAR: list = [0, 45, 57, 71, 85, 95]
-    UPPERBAR: list = [44, 56, 70, 84, 95, 100]
-    GRADES: list = ["1", "2", "3", "4", "5", "6"]
-
-
 def start():
     filePath: str = get_database_file()
     parser = get_parser(filePath)
@@ -93,37 +87,32 @@ def quiz(database):
     summary(correct, maxPoints, (correct/maxPoints)*100)
 
 def summary(correct, max, precentage):
-    opinion = ""
+    lowerBar: list = [0, 45, 57, 71, 85, 95]
+    upperBar: list = [44, 56, 70, 84, 95, 100]
+    grades: list = ["1", "2", "3", "4", "5", "6"]
+    opinions: dict = {
+        "1": "wstyd.",
+        "2": "siadaj dwója, przynajmniej zdajesz.",
+        "3": "dobrze jest.",
+        "4": "moje gratulacje!",
+        "5": "świetnie!",
+        "6": "co ty tu robisz!?"
+    }
+    
     print(f"Gratulacje użytkowniku zdobyłeś {correct} dobrych odpowiedzi ze wszystkich {max}. ({round(precentage, 2)}%)")
-    for i in range(len(Grades.GRADES)):
-        if Grades.LOWERBAR[i] <= precentage <= Grades.UPPERBAR[i]:
-            grade = Grades.GRADES[i]
-    match grade: #TODO: slownik
-        case "1":
-            opinion = "wstyd"
+    for i in range(len(grades)):
+        if lowerBar[i] <= precentage <= upperBar[i]:
+            grade = grades[i]
+            
 
-        case "2":
-            opinion = "siadaj dwója, przynajmniej zdałeś"
-
-        case "3":
-            opinion = "dobrze jest"
-
-        case "4":
-            opinion = "moje gratulacje"
-
-        case "5":
-            opinion = "świetnie"
-
-        case "6":
-            opinion = "co ty tu robisz? Idź pisać ten test/kartkówkę"
-
-    print(f"Twoja ocena to {grade}, {opinion}.")
+    
+    print(f"Twoja ocena to {grade}, {opinions[grade]}")
 
 
 
 def check_for_int(text):
     while True:
-        userInput = input(text)
+        userInput: str = input(text)
 
         if userInput.lower() == "q":
             print("\nDo widzenia!\n")
